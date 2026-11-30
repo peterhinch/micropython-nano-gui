@@ -222,9 +222,7 @@ class ST7306(framebuf.FrameBuffer):
     # In landscape mode takes ~25ms. Portrait ~66ms
     def show(self):
         if not self._landscape:  # Produce a landscape mode image in ._pbuf
-            t = ticks_ms()
             self._rotate(self._bsize)
-            print(ticks_diff(ticks_ms(), t))
         if self._spi_init:
             self._spi_init(self._spi)
         self._wcd(b"\x2a", b"\x12\x2a")  # Column Address Set
